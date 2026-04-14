@@ -2,51 +2,45 @@ import React, { useState } from "react";
 
 
 export const Todolist = () => {
-//Creamos estados para actualizar las tareas y la lista
     const [tarea, setTarea] = useState("")
     const [lista, setLista] = useState([])
-//Esta funcion escucha el cambio dentro del input
-    const agregar = (e) => {
-        setTarea(e.target.value)
-    }
-//Esta funcion escucha la tecla enter y agrega la terea a mi lista    
+
+    const agregar = (e) => setTarea(e.target.value)
+
     const agregarALaLista = (e) => {
-        //Esto verifica si la tecla es "enter"         
-        if(e.key==="Enter"){
-        //Esto valida que no se envie una tarea vacia
-            if(tarea.trim()===""){
-                return
-            }
+        if (e.key === "Enter") {
+            if (tarea.trim() === "") return
             setLista([...lista, tarea])
-            //Esto limpia el formulario
             setTarea("")
         }
     }
-    //El filtro es que muestre todos los indices que existen excepto al que le estoy haciendo "click"
+
     const eliminarTarea = (paramIndex) => {
-        let elementos = lista.filter((item, index)=>index != paramIndex)
-        setLista(elementos)
+        setLista(lista.filter((_, index) => index !== paramIndex))
     }
+
     return (
-        <>
-        
-            <h1> To Do list </h1>
-            <div className="input-group flex-nowrap">
-                <input type="text" className="form-control" placeholder="Agregar Tarea" aria-label="Username"
-                aria-describedby="addon-wrapping" value={tarea} onChange={agregar} onKeyDown={agregarALaLista} />
+        <div className="todo-app">
+            <h1 className="todo-title">todos</h1>
+            <div className="paper">
+                <input
+                    type="text"
+                    className="todo-input"
+                    placeholder=""
+                    value={tarea}
+                    onChange={agregar}
+                    onKeyDown={agregarALaLista}
+                />
+                <ul className="todo-list">
+                    {lista.map((item, index) => (
+                        <li key={index} className="todo-item">
+                            <span>{item}</span>
+                            <button className="delete-btn" onClick={() => eliminarTarea(index)}>✕</button>
+                        </li>
+                    ))}
+                </ul>
+                <div className="todo-footer">{lista.length} item left</div>
             </div>
-
-            <ul>
-                {lista.map((item, index)=>(<li key = {index}>{item}
-                    <span onClick={()=>eliminarTarea(index)}>X</span>
-                </li>)
-                )}
-                
-            </ul>
-            <p>{lista.length} item left</p>
-        </>
-
-        
-
+        </div>
     )
 }

@@ -1,11 +1,87 @@
-/* 
+.todo-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  background: #f0efeb;
+  padding: 40px 20px;
+}
 
-    You can write your own styles here...
-    
-    
-    ...Or you can use the import command to include 
-    other sylesheets into your bunde as well, e.j:
-    
-    import 'relative/path/to/stylesheet.scss';
+.todo-title {
+  font-size: 110px;
+  font-weight: 100;
+  color: rgba(175,47,47,0.15);
+  letter-spacing: 1px;
+  margin: 0 0 24px 0;
+  font-family: 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
 
-*/
+.paper {
+  background: #fff;
+  width: 520px;
+  box-shadow:
+    0 1px 1px rgba(0,0,0,0.15),
+    0 10px 0 -5px #eee,
+    0 10px 1px -4px rgba(0,0,0,0.15),
+    0 20px 0 -10px #eee,
+    0 20px 1px -9px rgba(0,0,0,0.15);
+}
+
+.todo-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  padding: 18px 20px;
+  font-size: 25px;
+  color: #0a0101;
+  border-bottom: 1px solid #eee;
+  font-family: 'Roboto', sans-serif;
+  background: transparent;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid #eee;
+  font-size: 25px;
+  color: #2b2222;
+  font-family: 'Roboto', sans-serif;
+}
+
+.todo-item:hover .delete-btn {
+  opacity: 1;
+}
+
+.delete-btn {
+  opacity: 0;
+  background: none;
+  border: none;
+  color: #ccc;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 4px;
+  transition: opacity 0.15s;
+}
+
+.delete-btn:hover {
+  color: #ac1717;
+}
+
+.todo-footer {
+  padding: 12px 20px;
+  font-size: 13px;
+  color: #aaa;
+  text-align: left;
+}
